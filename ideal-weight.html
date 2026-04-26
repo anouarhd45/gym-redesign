@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ideal Weight — Power Strength Gym</title>
+  <link rel="stylesheet" href="css/style1projet.css">
+</head>
+<body>
+  <header>
+    <img src="media/logo.png" alt="Power Strength Gym Logo">
+    <h1>POWER STRENGTH GYM</h1>
+  </header>
+  <nav>
+    <button onclick="window.location.href='index.html'">HOME</button>
+    <button onclick="window.location.href='shirts.html'">SHIRTS STORE</button>
+    <button onclick="window.location.href='accessories.html'">ACCESSORIES</button>
+    <button onclick="window.location.href='supplements.html'">SUPPLEMENTS</button>
+    <button onclick="window.location.href='ideal-weight.html'">IDEAL WEIGHT</button>
+    <button onclick="window.location.href='programmes.html'">PROGRAMMES</button>
+    <button onclick="window.location.href='help.html'">HELP</button>
+    <button onclick="window.location.href='services.html'">SERVICES</button>
+    <button onclick="window.location.href='contact.html'">CONTACT</button>
+    <button onclick="window.location.href='ideal-weightfr.html'">FR</button>
+  </nav>
+
+  <div class="section-title">
+    <h2>IDEAL WEIGHT CALCULATOR</h2>
+    <div class="underline"></div>
+  </div>
+
+  <div class="calculator-wrapper">
+    <div class="calculator-container">
+      <h2>Weight Calculator</h2>
+      <div class="form-group">
+        <label for="age">Age (2 – 80 years)</label>
+        <input type="number" id="age" min="2" max="80" value="25">
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="gender-group">
+          <input type="radio" id="male" name="gender" value="male" checked>
+          <label for="male">Male</label>
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" min="50" max="250" value="180">
+      </div>
+      <div class="button-container">
+        <button class="btn btn-calculate" onclick="calculate()">Calculate</button>
+        <button class="btn btn-clear" onclick="clearFields()">Clear</button>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="shirts.html">SHIRTS STORE</a></li>
+          <li><a href="accessories.html">ACCESSORIES</a></li>
+          <li><a href="supplements.html">SUPPLEMENTS</a></li>
+          <li><a href="ideal-weight.html">IDEAL WEIGHT</a></li>
+          <li><a href="programmes.html">PROGRAMMES</a></li>
+          <li><a href="help.html">HELP</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </div>
+      <div class="newsletter">
+        <h5>Search Our Store</h5>
+        <form>
+          <input type="email" placeholder="Enter your email...">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+    <div class="credits">&copy; 2024 Power Strength Gym. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function calculate() {
+      const age = parseInt(document.getElementById('age').value);
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      const height = parseInt(document.getElementById('height').value);
+      if (!age || !height) { document.getElementById('result').textContent = 'Please fill in all fields.'; return; }
+      const result = (height * 0.5 + age * 0.3) + (gender === 'male' ? 10 : 5);
+      document.getElementById('result').textContent = 'Your Ideal Weight: ' + result.toFixed(1) + ' kg';
+    }
+    function clearFields() {
+      document.getElementById('age').value = '';
+      document.getElementById('height').value = '';
+      document.getElementById('result').textContent = '';
+      document.querySelector('input[name="gender"][value="male"]').checked = true;
+    }
+  </script>
+</body>
+</html>
